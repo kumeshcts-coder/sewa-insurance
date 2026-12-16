@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kumeshcts-coder.github.io/sewa-insurance/sitemap.xml
