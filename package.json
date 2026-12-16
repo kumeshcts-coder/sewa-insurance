@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/static-routes.mjs",
+    "build": "node scripts/check-content.mjs && vite build && node scripts/static-routes.mjs",
+    "build:preview": "vite build --mode preview && node scripts/static-routes.mjs --preview",
     "preview": "vite preview"
   },
   "dependencies": {

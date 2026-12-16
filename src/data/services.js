@@ -1,3 +1,5 @@
+import { MEDICARE_DISCLAIMER } from './pending.js'
+
 const GENERAL = 'Insurance products and services are offered through licensed insurance professionals. Product availability, benefits and features may vary by state and policy.'
 const ANNUITY = 'Annuity guarantees are subject to contract terms and the issuing insurer’s claims-paying ability.'
 const ADVICE = 'This page is educational. It is not tax, legal or investment advice. Please speak with a qualified tax, legal or investment professional about your own situation.'
@@ -184,7 +186,7 @@ export const SERVICES = [
     links: [['Medicare.gov', 'https://www.medicare.gov/'], ['Apply through Social Security', 'https://www.ssa.gov/medicare'], ['Find your local SHIP counselor', 'https://www.shiphelp.org/']],
     disclosures: [
       GENERAL,
-      'We do not offer every plan available in your area. Currently we represent [number] organizations which offer [number] products in your area. Please contact Medicare.gov, 1-800-MEDICARE, or your local State Health Insurance Program (SHIP) to get information on all of your options.',
+      MEDICARE_DISCLAIMER,
       'Sewa Insurance is not connected with or endorsed by the United States government or the federal Medicare program.',
     ],
   },

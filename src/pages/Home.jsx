@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, ChevronDown, Mail, MapPin, Phone } from 'lucide-react'
 import { SITE } from '../config.js'
 import { SERVICES, byKey } from '../data/services.js'
 import { productsOf } from '../data/products.js'
 import { GENERAL_FAQS, STEPS, WHY } from '../data/site.js'
-import { useSeo } from '../lib.js'
+import { useIsPhone, useSeo } from '../lib.js'
 import family from '../assets/photos/family-hero.webp'
+import gurpreet from '../assets/photos/gurpreet-singh.webp'
 import LeadForm from '../components/LeadForm.jsx'
 import { LifeStages } from '../components/Tools.jsx'
 import Languages from '../components/Languages.jsx'
-import { BookButton, Faqs, PhotoDisc, ServiceIcon } from '../components/ui.jsx'
+import { BookButton, Faqs, Fold, PhotoDisc, ServiceIcon, Talk } from '../components/ui.jsx'
 
 // The brochure's hero artwork, redrawn as vector rings and shield around the approved family photo.
 function HeroArt() {
@@ -19,7 +20,7 @@ function HeroArt() {
       <circle cx="306" cy="204" r="320" fill="#DCE9F6" />
       <circle cx="310" cy="199" r="313" fill="#0864A5" />
       <image href={family} width="475" height="545" clipPath="url(#hero-clip)" />
-      <g transform="translate(277 371)">
+      <g className="hero-shield" transform="translate(277 371)">
         <path d="M84 0C108 14 138 22 170 25v76c0 46-32 70-86 92C30 171-2 147-2 101V25C30 22 60 14 84 0Z" fill="#C6A052" transform="translate(0 5)" />
         <path d="M84 0C108 14 138 22 170 25v76c0 46-32 70-86 92C30 171-2 147-2 101V25C30 22 60 14 84 0Z" fill="#fff" />
         <path d="M84 7c24 13 50 20 79 23v70c0 42-29 64-79 85C34 164 5 142 5 100V30C34 27 60 20 84 7Z" fill="#083464" />
@@ -47,7 +48,27 @@ function Division({ name }) {
   )
 }
 
+// Bullets stay attached to the word before them when the line wraps.
+const Keywords = ({ items }) => <p className="keywords">{items.map((k, i) => <span key={k}>{k}{i < items.length - 1 && '\u00a0•'} </span>)}</p>
+
 export function ServiceCards() {
+  const small = useIsPhone()
+  if (small) return (
+    <ul className="cards compact">
+      {SERVICES.map((s) => (
+        <li key={s.slug}>
+          <details name="services">
+            <summary><ServiceIcon name={s.key} /><span><h3>{s.name}</h3><span className="tagline">{s.tagline}</span></span><ChevronDown size={22} aria-hidden="true" /></summary>
+            <div>
+              <p>{s.card}</p>
+              <Keywords items={s.keywords} />
+              <Link className="more" to={`/${s.slug}`}>See {s.name} <ArrowRight size={17} aria-hidden="true" /></Link>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  )
   return (
     <ul className="cards">
       {SERVICES.map((s) => (
@@ -57,7 +78,7 @@ export function ServiceCards() {
             <h3>{s.name}</h3>
             <p className="tagline">{s.tagline}</p>
             <p>{s.card}</p>
-            <p className="keywords">{s.keywords.join(' • ')}</p>
+            <Keywords items={s.keywords} />
           </Link>
         </li>
       ))}
@@ -65,10 +86,12 @@ export function ServiceCards() {
   )
 }
 
-export function CeoCard() {
+// The portrait is a placeholder. Replace src/assets/photos/gurpreet-singh.webp when the final one arrives.
+export function CeoCard({ as: Name = 'p' }) {
   return (
     <div className="ceo-card">
-      <p className="ceo-name">{SITE.ceo}</p>
+      <img src={gurpreet} alt={SITE.ceo} width="236" height="236" loading="lazy" />
+      <Name className="ceo-name">{SITE.ceo}</Name>
       <p className="ceo-role">Chief Executive Officer</p>
       <a href={SITE.tel}><span><Phone aria-hidden="true" /></span>{SITE.phone}</a>
       <a href={`mailto:${SITE.email}`}><span><Mail aria-hidden="true" /></span>{SITE.email}</a>
@@ -129,17 +152,15 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap why">
-          <div>
-            <h2>Why choose Sewa Insurance?</h2>
+          <Fold title="Why choose Sewa Insurance?">
             <dl>{WHY.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-          </div>
-          <div className="process-card">
-            <h2>How it works</h2>
+          </Fold>
+          <Fold title="How it works" className="process-card">
             <ol className="steps">
               {[...STEPS, ['Apply with support', 'We help with the paperwork and stay available afterward.']].map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
             </ol>
             <BookButton className="btn btn-blue" />
-          </div>
+          </Fold>
         </div>
       </section>
 
@@ -157,10 +178,11 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap quote-row">
-          <div>
+          <div className="beside-form">
             <h2>Common questions</h2>
             <Faqs items={GENERAL_FAQS} />
             <Link className="more" to="/faq">See all questions <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Talk />
           </div>
           <div id="quote"><LeadForm source="home" /></div>
         </div>

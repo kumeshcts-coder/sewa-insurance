@@ -4,14 +4,12 @@ React design prototype, built with Vite. Output is fully static: no server code 
 
     npm install
     npm run dev        # local preview
-    npm run build      # static site in dist/
+    npm run build:preview   # client preview for GitHub Pages, in dist/
+    npm run build           # the real site for sewainsurance.com, in dist/
 
-Every build writes `dist/sitemap.xml`.
+`npm run build` stops and lists what is missing until the required license, Medicare and terms details are filled in.
 
-For the GitHub Pages preview, set these before `npm run build`. Setting `BASE_PATH` also adds `noindex, nofollow` to every page. A normal build for sewainsurance.com does not have that tag.
-
-    BASE_PATH=/sewa-insurance/
-    SITE_URL=https://kumeshcts-coder.github.io/sewa-insurance
+Both builds write one HTML file per page with its own title, canonical, sharing tags and structured data, plus `sitemap.xml`, `robots.txt` and `404.html`. The preview also has `noindex, nofollow` on every page; the real site does not. Page text is still rendered by JavaScript (no prerendering yet).
 
 ## Where to change things
 
@@ -21,7 +19,10 @@ For the GitHub Pages preview, set these before `npm run build`. Setting `BASE_PA
 | Text for the eight services and Business | `src/data/services.js` |
 | The 15 product pages | `src/data/products.js` |
 | Life stages, languages, general FAQs, quiz | `src/data/site.js` |
-| Service photos (replace the file, keep the name) | `src/assets/photos/` |
+| Details still missing: license, Medicare numbers, terms, biography, advisors, reviews | `src/data/pending.js` |
+| Privacy policy text | `src/data/privacy.js` |
+| Photos (replace the file, keep the name) | `src/assets/photos/`, sources in `PHOTO-CREDITS.md` |
+| Image shown when a link is shared | `public/share.jpg` (1200x630) |
 | Logo files | `public/sewa-logo.svg`, `public/sewa-logo-white.svg` |
 
 ## Changes from the PDF brief

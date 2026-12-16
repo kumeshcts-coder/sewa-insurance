@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Info, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Check, Info, Mail, MapPin, Phone } from 'lucide-react'
 import { SITE } from '../config.js'
 import { ALL_SERVICES, GUIDES, bySlug, byKey } from '../data/services.js'
 import { productsOf } from '../data/products.js'
 import { GENERAL_FAQS, WHY } from '../data/site.js'
+import { PENDING } from '../data/pending.js'
+import { PRIVACY } from '../data/privacy.js'
 import { useSeo } from '../lib.js'
 import about from '../assets/photos/about.webp'
 import LeadForm from '../components/LeadForm.jsx'
 import Languages from '../components/Languages.jsx'
 import { Quiz, Tool } from '../components/Tools.jsx'
-import { Banner, BookButton, Cta, Disclosures, Faqs, ServiceIcon, ToConfirm, WhatsAppLink } from '../components/ui.jsx'
+import { Banner, BookButton, Cta, Disclosures, Faqs, ServiceIcon, WhatsAppLink } from '../components/ui.jsx'
 import { CeoCard, ServiceCards } from './Home.jsx'
 
 export function Services() {
@@ -74,21 +76,24 @@ export function About() {
           <h2>Our vision</h2>
           <p>A community where no family goes without protection because insurance was too confusing to ask about.</p>
         </div>
-        <img src={about} alt="A Sewa advisor showing a couple their options" width="1100" height="940" loading="lazy" />
+        <img src={about} alt="A young Indian family with their baby" width="1100" height="820" loading="lazy" />
       </div></section>
       <section className="section soft"><div className="wrap people">
         <div>
           <h2>{SITE.ceo}</h2>
-          <p>Gurpreet is Chief Executive Officer of Sewa Insurance and your direct contact. Call, write or book a time. <ToConfirm>[Biography, photo and credentials to be supplied]</ToConfirm></p>
+          <p>Gurpreet is Chief Executive Officer of Sewa Insurance and your direct contact. Call, write or book a time.</p>
+          {PENDING.ceoBio && <p>{PENDING.ceoBio}</p>}
           <CeoCard />
         </div>
         <Languages />
       </div></section>
       <section className="section"><div className="wrap why single"><div><h2>What you can expect</h2><dl>{WHY.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div></div></section>
-      <section className="section soft"><div className="wrap awaiting">
-        <h2>Client reviews and insurance partners</h2>
-        <p><ToConfirm>[Reserved. Reviews and carrier logos appear here only after Sewa Insurance confirms each one]</ToConfirm></p>
-      </div></section>
+      {PENDING.reviews.length > 0 && (
+        <section className="section soft"><div className="wrap">
+          <h2>What clients say</h2>
+          <ul className="guides">{PENDING.reviews.map((r) => <li key={r.name}><blockquote>{r.quote}</blockquote><p className="tagline">{r.name}</p></li>)}</ul>
+        </div></section>
+      )}
       <Cta />
     </>
   )
@@ -100,10 +105,8 @@ export function Advisors() {
     <>
       <Banner trail={[['About', '/about'], ['Our advisors']]} title="People you can call by name." lead="Licensed advisors who speak English, Hindi and Punjabi." />
       <section className="section"><div className="wrap advisors">
-        <article><h2>{SITE.ceo}</h2><p className="tagline">Chief Executive Officer</p><CeoCard /></article>
-        {['Health insurance advisor', 'Life and Medicare advisor'].map((role) => (
-          <article key={role} className="pending"><h2>{role}</h2><p><ToConfirm>[Name, photo, license number, states and languages to be supplied]</ToConfirm></p></article>
-        ))}
+        <div className="lead-advisor"><CeoCard as="h2" /></div>
+        {PENDING.advisors.map((a) => <article key={a.name}><h2>{a.name}</h2><p className="tagline">{a.role}</p><p>License {a.license}. {a.states}. {a.languages}.</p></article>)}
       </div></section>
       <Cta title="Ready to talk?" />
     </>
@@ -201,12 +204,13 @@ export function Contact() {
 
 export function Legal({ kind }) {
   const privacy = kind === 'privacy'
+  const text = privacy ? PRIVACY : PENDING.terms
   useSeo(privacy ? 'Privacy and Disclosures' : 'Terms and Conditions', privacy ? 'Privacy information and insurance disclosures for Sewa Insurance.' : 'Terms for using the Sewa Insurance website.')
   return (
     <>
       <Banner trail={[[privacy ? 'Privacy and disclosures' : 'Terms and conditions']]} title={privacy ? 'Privacy and disclosures' : 'Terms and conditions'} />
       <section className="section"><div className="wrap prose guide">
-        <p><ToConfirm>[{privacy ? 'Privacy policy' : 'Terms and conditions'} text to be supplied by Sewa Insurance]</ToConfirm></p>
+        {text.length ? text.map(([title, paragraphs]) => <section key={title}><h2>{title}</h2>{paragraphs.map((p) => <p key={p}>{p}</p>)}</section>) : <p className="lead">Our terms and conditions are being finalized.</p>}
         {privacy && <><h2>Insurance disclosures</h2><p>The disclosures below appear on the service pages they apply to.</p></>}
         <p>Questions? Call <a href={SITE.tel}>{SITE.phone}</a> or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       </div></section>
@@ -218,26 +222,21 @@ export function Legal({ kind }) {
 export function ThankYou() {
   useSeo('Thank You', 'Your request to Sewa Insurance.')
   const { state } = useLocation()
-  const lead = state?.lead
-  const rows = lead && Object.entries({ Category: lead.category, Product: lead.product, ...lead.details, Name: lead.name, Email: lead.email, Phone: lead.phone, State: lead.state, Language: lead.preferredLanguage, 'Contact by': lead.preferredContact, Time: lead.preferredTime, Comments: lead.comments, Source: lead.source }).filter(([, v]) => v)
+  const service = byKey(state?.topic)
   return (
-    <>
-      <Banner trail={[['Thank you']]} title={lead ? `Thank you, ${lead.name.split(' ')[0]}.` : 'Thank you.'} lead={lead && !state.delivered ? 'This is a design preview, so your request was not sent.' : 'An advisor will contact you soon. If you would like to choose a time now, book below.'}>
-        <div className="actions"><BookButton topic={state?.topic} className="btn btn-gold">Book a time</BookButton><WhatsAppLink className="btn btn-ghost">WhatsApp us</WhatsAppLink></div>
-      </Banner>
-      {lead && !state.delivered && (
-        <section className="section"><div className="wrap prose guide">
-          <p className="notice"><Info aria-hidden="true" />Once an inbox or CRM is connected, Sewa Insurance will receive this record for every request.</p>
-          <h2>Lead record</h2>
-          <dl className="record">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        </div></section>
-      )}
-    </>
+    <section className="section thanks"><div className="wrap">
+      <span className="thanks-mark"><Check aria-hidden="true" /></span>
+      <h1>{state?.lead ? `Thank you, ${state.lead.name.split(' ')[0]}.` : 'Thank you.'}</h1>
+      <p className="lead">An advisor will contact you soon. If you would like to choose a time now, book below.</p>
+      <div className="actions"><BookButton topic={state?.topic} className="btn btn-gold">Book a time</BookButton><WhatsAppLink className="btn btn-wa">WhatsApp us</WhatsAppLink></div>
+      <p className="thanks-links">{service?.guide && <Link className="more" to={`/resources/${service.guide.slug}`}>Read: {service.guide.title}</Link>}<Link className="more" to="/">Back to the homepage</Link></p>
+      {state?.lead && !state.delivered && <p className="form-note">Preview only. This request was not sent.</p>}
+    </div></section>
   )
 }
 
 export function NotFound() {
-  useSeo('Page Not Found', 'This page could not be found.')
+  useSeo('Page Not Found', 'This page could not be found.', { canonical: false })
   return (
     <Banner trail={[['Page not found']]} title="We can’t find that page." lead="It may have moved. These links will get you back on track.">
       <div className="actions"><Link className="btn btn-gold" to="/">Go to the homepage</Link><Link className="btn btn-ghost" to="/services">See all services</Link></div>

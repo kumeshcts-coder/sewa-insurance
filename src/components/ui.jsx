@@ -1,9 +1,10 @@
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
-import { Accessibility, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, ClipboardList, HandHeart, LockKeyhole, PiggyBank, Plus, ShieldPlus, UsersRound } from 'lucide-react'
+import { Accessibility, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, ChevronDown, ClipboardList, HandHeart, LockKeyhole, Phone, PiggyBank, Plus, ShieldPlus, UsersRound } from 'lucide-react'
 import { siWhatsapp } from 'simple-icons'
-import { bookingUrl, whatsappUrl } from '../config.js'
-import { track } from '../lib.js'
+import { SITE, bookingUrl, whatsappUrl } from '../config.js'
+import { PENDING } from '../data/pending.js'
+import { track, useIsPhone } from '../lib.js'
 import life from '../assets/photos/life.webp'
 import health from '../assets/photos/health.webp'
 import medicare from '../assets/photos/medicare.webp'
@@ -12,18 +13,19 @@ import ltc from '../assets/photos/long-term-care.webp'
 import annuities from '../assets/photos/annuities.webp'
 import retirement from '../assets/photos/retirement.webp'
 import wealth from '../assets/photos/wealth.webp'
+import business from '../assets/photos/business.webp'
 
-// Swap a service photo by replacing the file in src/assets/photos.
+// Swap a service photo by replacing the file in src/assets/photos. Sources and licenses are in PHOTO-CREDITS.md.
 export const PHOTOS = {
-  life: [life, 'Parents walking hand in hand with their young son'],
-  health: [health, 'Smiling parents with their daughter and son'],
-  medicare: [medicare, 'An advisor explaining a plan to a couple on a sofa'],
-  disability: [disability, 'A man working at his laptop, smiling'],
-  ltc: [ltc, 'A couple reviewing paperwork at home with an advisor'],
-  annuities: [annuities, 'An advisor showing a couple figures on a tablet'],
-  retirement: [retirement, 'A couple planning together with a tablet'],
-  wealth: [wealth, 'A family in their new home making a roof with their arms'],
-  business: [annuities, 'An advisor meeting two business owners'],
+  life: [life, 'A father reading a book with his young child'],
+  health: [health, 'A young Sikh family holding their little boy outdoors'],
+  medicare: [medicare, 'A doctor listening to an older Sikh man’s heart'],
+  disability: [disability, 'A young man with glasses working at his laptop'],
+  ltc: [ltc, 'A grandfather having tea with family in their kitchen'],
+  annuities: [annuities, 'A smiling older man in a pink turban'],
+  retirement: [retirement, 'A smiling older Indian couple in a garden'],
+  wealth: [wealth, 'A couple working through their finances at home'],
+  business: [business, 'A shop owner in a green sari in her store'],
 }
 
 const ICONS = { life: UsersRound, health: ShieldPlus, medicare: ClipboardList, disability: Accessibility, ltc: HandHeart, annuities: PiggyBank, retirement: ChartNoAxesCombined, wealth: LockKeyhole, business: BriefcaseBusiness }
@@ -100,15 +102,38 @@ export function Banner({ trail, title, lead, children, photo }) {
   )
 }
 
-// Anything the client still has to confirm is wrapped in this so it cannot be mistaken for final copy.
-export const ToConfirm = ({ children }) => <mark className="confirm">{children}</mark>
+// A titled section that folds up on phones, so long pages stay short without losing content.
+export function Fold({ title, className = '', children }) {
+  const small = useIsPhone()
+  if (!small) return <div className={className}><h2>{title}</h2>{children}</div>
+  return (
+    <details className={`fold ${className}`}>
+      <summary><h2>{title}</h2><ChevronDown size={24} aria-hidden="true" /></summary>
+      <div>{children}</div>
+    </details>
+  )
+}
+
+export function Talk({ topic }) {
+  return (
+    <aside className="talk">
+      <h3>Prefer to talk?</h3>
+      <p>Ask your question in English, Hindi or Punjabi.</p>
+      <div className="actions">
+        <a className="btn btn-blue" href={SITE.tel} onClick={() => track('phone_click')}><Phone size={18} aria-hidden="true" />{SITE.phone}</a>
+        <WhatsAppLink className="btn btn-wa" />
+        <BookButton topic={topic}>Book a time</BookButton>
+      </div>
+    </aside>
+  )
+}
 
 export function Disclosures({ items }) {
   return (
     <section className="disclosures" aria-label="Disclosures">
       <div className="wrap">
-        {items.map((text) => <p key={text}>{text.split(/(\[[^\]]+\])/).map((part, i) => part.startsWith('[') ? <ToConfirm key={i}>{part}</ToConfirm> : part)}</p>)}
-        <p>New Jersey producer license: <ToConfirm>[license number to be supplied by Sewa Insurance]</ToConfirm></p>
+        {items.map((text) => <p key={text}>{text}</p>)}
+        <p>{PENDING.licenseNumber ? `New Jersey producer license: ${PENDING.licenseNumber}` : 'License details will be added before launch.'}</p>
       </div>
     </section>
   )

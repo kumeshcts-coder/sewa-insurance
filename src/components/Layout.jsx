@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { CalendarDays, ChevronDown, FileText, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react'
 import { SITE, bookingUrl } from '../config.js'
 import { SERVICES, byKey } from '../data/services.js'
@@ -21,6 +21,10 @@ const NAV = [
   ['About', '/about', [['About us', '/about'], ['Our advisors', '/our-advisors'], ['Contact', '/contact']]],
 ]
 
+// The main menu item a page belongs to. /services covers everything, so it highlights nothing.
+const rootOf = (path) => `/${path.split('/')[1]}`
+const sectionOf = (path) => NAV.findLastIndex(([, to, items]) => [to, ...items.map(([, href]) => href)].some((href) => href !== '/services' && rootOf(href) === rootOf(path)))
+
 function Header() {
   const [open, setOpen] = useState(null)
   const [mobile, setMobile] = useState(false)
@@ -39,7 +43,7 @@ function Header() {
       <div className="topbar">
         <div className="wrap">
           <span><MapPin size={15} aria-hidden="true" />{SITE.location}</span>
-          <span className="topbar-lang">English, <span lang="hi">हिन्दी</span>, <span lang="pa">ਪੰਜਾਬੀ</span></span>
+          <span className="topbar-lang">We speak English, <span lang="hi">हिन्दी</span>, <span lang="pa">ਪੰਜਾਬੀ</span></span>
           <a href={`mailto:${SITE.email}`}><Mail size={15} aria-hidden="true" />{SITE.email}</a>
           <a href={SITE.tel} onClick={() => track('phone_click')}><Phone size={15} aria-hidden="true" />{SITE.phone}</a>
         </div>
@@ -51,7 +55,7 @@ function Header() {
             {NAV.map(([label, to, items], i) => (
               <div key={label} className="nav-item" onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)}
                 onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null) }}>
-                <NavLink to={to} onClick={() => setOpen(null)}>{label}</NavLink>
+                <Link to={to} className={sectionOf(pathname) === i ? 'active' : undefined} onClick={() => setOpen(null)}>{label}</Link>
                 <button type="button" aria-expanded={open === i} aria-label={`${label} menu`} onClick={() => setOpen(open === i ? null : i)}><ChevronDown size={16} aria-hidden="true" /></button>
                 {open === i && (
                   <ul className={i === NAV.length - 1 ? 'align-right' : ''}>
@@ -131,10 +135,26 @@ export default function Layout() {
   useEffect(() => {
     if (hash) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (target) { target.scrollIntoView(); return }
+      if (target) {
+        target.querySelectorAll('.fold').forEach((fold) => { fold.open = true })
+        target.scrollIntoView()
+        return
+      }
     }
     window.scrollTo(0, 0)
   }, [pathname, hash])
+
+  // The floating WhatsApp button steps aside while the quote form or footer is on screen.
+  const [covering, setCovering] = useState(false)
+  useEffect(() => {
+    const visible = new Set()
+    const watcher = new IntersectionObserver((entries) => {
+      entries.forEach((e) => visible[e.isIntersecting ? 'add' : 'delete'](e.target))
+      setCovering(visible.size > 0)
+    })
+    document.querySelectorAll('.lead-form, .footer').forEach((el) => watcher.observe(el))
+    return () => watcher.disconnect()
+  }, [pathname])
 
   return (
     <>
@@ -142,7 +162,7 @@ export default function Layout() {
       <Header />
       <main id="main" tabIndex={-1}><Outlet /></main>
       <Footer />
-      <WhatsAppLink className="wa-float">WhatsApp</WhatsAppLink>
+      <WhatsAppLink className={`wa-float ${covering ? 'away' : ''}`}><span className="sr-only">Message us on WhatsApp</span></WhatsAppLink>
       <nav className="mobile-bar" aria-label="Quick actions">
         <a href={SITE.tel} onClick={() => track('phone_click')}><Phone size={21} aria-hidden="true" />Call</a>
         <WhatsAppLink />

@@ -2,6 +2,7 @@
 export const SITE = {
   name: 'Sewa Insurance & Financial Solutions',
   url: 'https://sewainsurance.com',
+  previewUrl: 'https://kumeshcts-coder.github.io/sewa-insurance',
   phone: '646-243-0077',
   tel: 'tel:+16462430077',
   email: 'preet@sewainsurance.com',
