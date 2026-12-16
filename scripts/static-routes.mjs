@@ -4,7 +4,15 @@ import { ALL_SERVICES, GUIDES } from '../src/data/services.js'
 import { PRODUCTS } from '../src/data/products.js'
 
 const SITE = 'https://sewainsurance.com'
-const html = readFileSync('dist/index.html', 'utf8')
+// A build with BASE_PATH is the GitHub Pages preview: keep it out of search engines and list its own URLs.
+const preview = Boolean(process.env.BASE_PATH)
+const SITEMAP_SITE = process.env.SITE_URL || SITE
+let html = readFileSync('dist/index.html', 'utf8')
+if (preview) {
+  html = html.replace('<meta name="theme-color"', '<meta name="robots" content="noindex, nofollow" />\n    <meta name="theme-color"')
+  writeFileSync('dist/index.html', html)
+  writeFileSync('dist/.nojekyll', '')
+}
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 const pages = [
@@ -34,5 +42,5 @@ for (const [path, title, description] of pages) {
 }
 writeFileSync('dist/404.html', render('', 'Page Not Found', 'This page could not be found.'))
 const listed = ['', ...pages.map(([p]) => p).filter((p) => p !== 'thank-you')]
-writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`)
-console.log(`${pages.length + 1} pages and 404 written`)
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${SITEMAP_SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`)
+console.log(`${pages.length + 1} pages, 404 and sitemap.xml written${preview ? ' (preview: noindex, nofollow)' : ''}`)

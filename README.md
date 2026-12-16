@@ -6,7 +6,12 @@ React design prototype, built with Vite. Output is fully static: no server code 
     npm run dev        # local preview
     npm run build      # static site in dist/
 
-For a GitHub Pages project site, set `BASE_PATH=/repository-name/` before `npm run build`.
+Every build writes `dist/sitemap.xml`.
+
+For the GitHub Pages preview, set these before `npm run build`. Setting `BASE_PATH` also adds `noindex, nofollow` to every page. A normal build for sewainsurance.com does not have that tag.
+
+    BASE_PATH=/sewa-insurance/
+    SITE_URL=https://kumeshcts-coder.github.io/sewa-insurance
 
 ## Where to change things
 
