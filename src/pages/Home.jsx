@@ -101,7 +101,7 @@ export function CeoCard({ as: Name = 'p' }) {
 }
 
 export default function Home() {
-  useSeo('Sewa Insurance & Financial Solutions | Princeton, New Jersey', 'Life, health, Medicare, disability, long-term care, annuities, retirement planning and wealth protection, explained in English, Hindi and Punjabi. Princeton, New Jersey.')
+  useSeo('Sewa Insurance & Financial Solutions | Princeton, New Jersey', 'Life, health, Medicare, disability, long-term care, annuities, retirement planning and wealth protection, explained in English, Hindi, Punjabi, Telugu and Kannada. Princeton, New Jersey.')
   return (
     <>
       <section className="hero">
@@ -115,7 +115,7 @@ export default function Home() {
             </div>
             <dl className="facts">
               <div><dt>Experience</dt><dd>22 years</dd></div>
-              <div><dt>English, Hindi, Punjabi</dt><dd>3 languages</dd></div>
+              <div><dt>English and 4 Indian languages</dt><dd>5 languages</dd></div>
               <div><dt>Not only at enrollment</dt><dd>Year-round help</dd></div>
             </dl>
           </div>

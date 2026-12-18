@@ -9,11 +9,13 @@ export const LIFE_STAGES = [
   { id: 'retiree', name: 'Senior or retiree', line: 'Keep healthcare costs predictable and decide what you want to leave behind.', picks: [['medicare', 'Review your plan every fall.'], ['ltc', 'Know how care would be paid for.'], ['wealth', 'Put legacy and beneficiaries in order.']] },
 ]
 
-// Hindi and Punjabi wording needs a check by a native speaker at Sewa before launch.
+// Hindi, Punjabi, Telugu and Kannada wording needs a check by a native speaker at Sewa before launch.
 export const LANGUAGES = [
-  { code: 'en', name: 'English', title: 'Ask in the language you think in.', body: 'Insurance is hard enough without translating it. Our advisors explain every option in English, Hindi or Punjabi.', button: 'WhatsApp us in English', message: 'Hello, I would like help with insurance in English.' },
+  { code: 'en', name: 'English', title: 'Ask in the language you think in.', body: 'Insurance is hard enough without translating it. Our advisors explain every option in English, Hindi, Punjabi, Telugu or Kannada.', button: 'WhatsApp us in English', message: 'Hello, I would like help with insurance in English.' },
   { code: 'hi', name: 'हिन्दी', title: 'अपनी भाषा में पूछिए।', body: 'हमारे सलाहकार आपको हर विकल्प हिन्दी में आसान शब्दों में समझाते हैं, ताकि आप भरोसे के साथ फ़ैसला ले सकें।', button: 'हिन्दी में WhatsApp करें', message: 'नमस्ते, मुझे हिन्दी में इंश्योरेंस के बारे में जानकारी चाहिए।' },
   { code: 'pa', name: 'ਪੰਜਾਬੀ', title: 'ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਪੁੱਛੋ।', body: 'ਸਾਡੇ ਸਲਾਹਕਾਰ ਤੁਹਾਨੂੰ ਹਰ ਵਿਕਲਪ ਪੰਜਾਬੀ ਵਿੱਚ ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸਮਝਾਉਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਭਰੋਸੇ ਨਾਲ ਫ਼ੈਸਲਾ ਲੈ ਸਕੋ।', button: 'ਪੰਜਾਬੀ ਵਿੱਚ WhatsApp ਕਰੋ', message: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਨੂੰ ਪੰਜਾਬੀ ਵਿੱਚ ਇੰਸ਼ੋਰੈਂਸ ਬਾਰੇ ਜਾਣਕਾਰੀ ਚਾਹੀਦੀ ਹੈ।' },
+  { code: 'te', name: 'తెలుగు', title: 'మీ భాషలో అడగండి.', body: 'మా సలహాదారులు ప్రతి ఎంపికను తెలుగులో సులభమైన మాటల్లో వివరిస్తారు, తద్వారా మీరు నమ్మకంతో నిర్ణయం తీసుకోవచ్చు.', button: 'తెలుగులో WhatsApp చేయండి', message: 'నమస్కారం, నాకు తెలుగులో ఇన్సూరెన్స్ గురించి సమాచారం కావాలి.' },
+  { code: 'kn', name: 'ಕನ್ನಡ', title: 'ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಕೇಳಿ.', body: 'ನಮ್ಮ ಸಲಹೆಗಾರರು ಪ್ರತಿಯೊಂದು ಆಯ್ಕೆಯನ್ನು ಕನ್ನಡದಲ್ಲಿ ಸರಳ ಪದಗಳಲ್ಲಿ ವಿವರಿಸುತ್ತಾರೆ, ಇದರಿಂದ ನೀವು ವಿಶ್ವಾಸದಿಂದ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.', button: 'ಕನ್ನಡದಲ್ಲಿ WhatsApp ಮಾಡಿ', message: 'ನಮಸ್ಕಾರ, ನನಗೆ ಕನ್ನಡದಲ್ಲಿ ಇನ್ಶೂರೆನ್ಸ್ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕು.' },
 ]
 
 export const WHY = [
@@ -31,7 +33,7 @@ export const STEPS = [
 
 export const GENERAL_FAQS = [
   ['Does it cost more to use an advisor?', 'No. You pay the same premium whether you use an agent or not.'],
-  ['Can I get help in Hindi or Punjabi?', 'Yes. Our advisors support English, Hindi and Punjabi. Choose your language on the quote form.'],
+  ['Can I get help in Hindi, Punjabi, Telugu or Kannada?', 'Yes. Our advisors support English, Hindi, Punjabi, Telugu and Kannada. Choose your language on the quote form.'],
   ['Are you only available during open enrollment?', 'No. We support clients all year, including questions about a plan you already have.'],
   ['What should I bring to a consultation?', 'Any current policy, a list of your doctors and medicines for health coverage, and a rough monthly budget. If you do not have these, come anyway.'],
   ['Which states do you serve?', 'We are based in Princeton, New Jersey. Tell us your state on the quote form and we will confirm whether we can help there.'],

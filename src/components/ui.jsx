@@ -118,7 +118,7 @@ export function Talk({ topic }) {
   return (
     <aside className="talk">
       <h3>Prefer to talk?</h3>
-      <p>Ask your question in English, Hindi or Punjabi.</p>
+      <p>Ask your question in English, Hindi, Punjabi, Telugu or Kannada.</p>
       <div className="actions">
         <a className="btn btn-blue" href={SITE.tel} onClick={() => track('phone_click')}><Phone size={18} aria-hidden="true" />{SITE.phone}</a>
         <WhatsAppLink className="btn btn-wa" />
@@ -139,7 +139,7 @@ export function Disclosures({ items }) {
   )
 }
 
-export function Cta({ topic, title = 'Let’s build a secure future together.', text = 'Talk with an advisor in English, Hindi or Punjabi. No obligation.' }) {
+export function Cta({ topic, title = 'Let’s build a secure future together.', text = 'Talk with an advisor in English, Hindi, Punjabi, Telugu or Kannada. No obligation.' }) {
   return (
     <section className="cta">
       <div className="wrap">

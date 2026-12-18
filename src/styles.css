@@ -17,7 +17,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 72px); -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: 'Figtree Variable', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: #fff; }
+body { margin: 0; font-family: 'Figtree Variable', 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Kohinoor Telugu', 'Noto Sans Telugu', 'Kannada Sangam MN', 'Noto Sans Kannada', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: #fff; }
 main:focus { outline: none; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -214,8 +214,8 @@ p { text-wrap: pretty; }
 .lang-buttons button:hover, .tool-tabs button:hover { border-color: var(--royal); }
 .lang-buttons button[aria-pressed=true], .tool-tabs button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .languages p { margin: 16px 0 26px; font-size: 1.12rem; }
-.languages [lang=hi], .languages [lang=pa] { line-height: 1.65; }
-.languages :is([lang=hi], [lang=pa]) h2 { line-height: 1.35; }
+.languages :is([lang=hi], [lang=pa], [lang=te], [lang=kn]) { line-height: 1.65; }
+.languages :is([lang=hi], [lang=pa], [lang=te], [lang=kn]) h2 { line-height: 1.4; }
 
 /* FAQ */
 .faqs { margin: 24px 0; border-bottom: 1px solid var(--line); }
@@ -528,7 +528,8 @@ tbody tr + tr > * { border-top: 1px solid var(--line); }
   .header-cta { display: none; }
   .burger { margin-left: auto; }
   .topbar .wrap { font-size: .88rem; }
-  .topbar .topbar-lang { font-size: clamp(.74rem, 3.6vw, .88rem); white-space: nowrap; }
+  .topbar a[href^=tel] { display: none; }
+  .topbar .topbar-lang { font-size: clamp(.72rem, 3.6vw, .88rem); white-space: nowrap; }
   .divisions, .cards, .guides, .footer-main, .steps.across { grid-template-columns: minmax(0, 1fr); }
   .division { grid-template-columns: 92px minmax(0, 1fr); gap: 20px; padding: 28px 20px; align-items: start; }
   .division .disc { width: 92px; }

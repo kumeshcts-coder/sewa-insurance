@@ -43,7 +43,7 @@ function Header() {
       <div className="topbar">
         <div className="wrap">
           <span><MapPin size={15} aria-hidden="true" />{SITE.location}</span>
-          <span className="topbar-lang">We speak English, <span lang="hi">हिन्दी</span>, <span lang="pa">ਪੰਜਾਬੀ</span></span>
+          <span className="topbar-lang">We speak English, <span lang="hi">हिन्दी</span>, <span lang="pa">ਪੰਜਾਬੀ</span>, <span lang="te">తెలుగు</span>, <span lang="kn">ಕನ್ನಡ</span></span>
           <a href={`mailto:${SITE.email}`}><Mail size={15} aria-hidden="true" />{SITE.email}</a>
           <a href={SITE.tel} onClick={() => track('phone_click')}><Phone size={15} aria-hidden="true" />{SITE.phone}</a>
         </div>

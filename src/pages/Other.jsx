@@ -62,7 +62,7 @@ export function Product({ product: p }) {
 }
 
 export function About() {
-  useSeo('About Us', 'Sewa Insurance is led by Gurpreet Singh in Princeton, New Jersey, with insurance and financial guidance in English, Hindi and Punjabi.')
+  useSeo('About Us', 'Sewa Insurance is led by Gurpreet Singh in Princeton, New Jersey, with insurance and financial guidance in English, Hindi, Punjabi, Telugu and Kannada.')
   return (
     <>
       <Banner trail={[['About']]} title="Service comes first. It is in our name." lead="Sewa means selfless service. We bring that to insurance and financial protection." />
@@ -100,10 +100,10 @@ export function About() {
 }
 
 export function Advisors() {
-  useSeo('Our Advisors', 'Meet the advisors at Sewa Insurance in Princeton, New Jersey. Help in English, Hindi and Punjabi.')
+  useSeo('Our Advisors', 'Meet the advisors at Sewa Insurance in Princeton, New Jersey. Help in English, Hindi, Punjabi, Telugu and Kannada.')
   return (
     <>
-      <Banner trail={[['About', '/about'], ['Our advisors']]} title="People you can call by name." lead="Licensed advisors who speak English, Hindi and Punjabi." />
+      <Banner trail={[['About', '/about'], ['Our advisors']]} title="People you can call by name." lead="Licensed advisors who speak English, Hindi, Punjabi, Telugu and Kannada." />
       <section className="section"><div className="wrap advisors">
         <div className="lead-advisor"><CeoCard as="h2" /></div>
         {PENDING.advisors.map((a) => <article key={a.name}><h2>{a.name}</h2><p className="tagline">{a.role}</p><p>License {a.license}. {a.states}. {a.languages}.</p></article>)}
@@ -184,7 +184,7 @@ export function Contact() {
   const wanted = byKey(params.get('service'))?.key || ''
   return (
     <>
-      <Banner trail={[['Contact']]} title="Let’s talk about what you need." lead="Choose the way that suits you. We reply in English, Hindi or Punjabi." />
+      <Banner trail={[['Contact']]} title="Let’s talk about what you need." lead="Choose the way that suits you. We reply in English, Hindi, Punjabi, Telugu or Kannada." />
       <section className="section"><div className="wrap quote-row">
         <div className="contact-ways">
           <h2>Reach us directly</h2>

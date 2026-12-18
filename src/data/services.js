@@ -12,7 +12,7 @@ export const SERVICES = [
     card: 'Financial protection for your loved ones through Term Life, Whole Life and Universal Life Insurance.',
     keywords: ['Term Life', 'Whole Life', 'Universal Life'],
     cta: 'Secure Your Family’s Future',
-    meta: 'Compare term, whole and universal life insurance with a local New Jersey advisor. Coverage calculator, plain answers and help in English, Hindi and Punjabi.',
+    meta: 'Compare term, whole and universal life insurance with a local New Jersey advisor. Coverage calculator, plain answers and help in English, Hindi, Punjabi, Telugu and Kannada.',
     intro: [
       'Life insurance provides an important foundation for your family’s financial security. If something happens to you, it pays your beneficiaries money they can use for the mortgage, everyday bills, education or final expenses.',
       'Whether you are starting a family, building your career or preparing for the future, Sewa Insurance helps you explore life insurance coverage aligned with your financial responsibilities and long-term goals.',
@@ -72,7 +72,7 @@ export const SERVICES = [
     card: 'Personalized health insurance solutions for individuals, families and businesses.',
     keywords: ['Individual', 'Family', 'Group Health Plans'],
     cta: 'Find Your Health Insurance Coverage',
-    meta: 'Individual, family and group health insurance guidance in New Jersey. Compare yearly plan costs and talk with a local advisor in English, Hindi or Punjabi.',
+    meta: 'Individual, family and group health insurance guidance in New Jersey. Compare yearly plan costs and talk with a local advisor in English, Hindi, Punjabi, Telugu or Kannada.',
     intro: [
       'Your health is one of your most valuable assets. Sewa Insurance helps individuals, families and businesses explore health insurance solutions that align with their healthcare requirements and financial needs.',
       'We provide guidance to help you understand available coverage, healthcare benefits and associated costs, allowing you to make more informed decisions.',
@@ -491,7 +491,7 @@ export const BUSINESS = {
   meta: 'Small group health, SHOP, ICHRA and employee benefits for New Jersey employers. Compare the options with a local advisor.',
   intro: [
     'Flexible health coverage options help businesses care for their teams while managing costs. We compare them with you and explain the rules before you commit.',
-    'Our support continues after enrollment, with help for new hires, renewals and employee questions in English, Hindi and Punjabi.',
+    'Our support continues after enrollment, with help for new hires, renewals and employee questions in English, Hindi, Punjabi, Telugu and Kannada.',
   ],
   segments: [
     ['First-time employers', 'Start with a budget per employee and see what it can buy.'],
@@ -514,7 +514,7 @@ export const BUSINESS = {
       ['Team size', 'Small-employer limits apply', 'Small-employer limits apply', 'Any size'],
     ],
   },
-  benefits: ['A stronger offer when you hire', 'Potential tax advantages', 'Help for employees in three languages', 'Options that grow with your business'],
+  benefits: ['A stronger offer when you hire', 'Potential tax advantages', 'Help for employees in five languages', 'Options that grow with your business'],
   considerations: ['Get renewals reviewed early, not in the final week.', 'Offer benefits on the same terms to everyone in a class of employees.', 'Confirm tax treatment with your accountant.'],
   tool: null,
   process: 'We collect a census of employees, request quotes and help your team enroll.',

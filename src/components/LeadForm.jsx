@@ -96,7 +96,7 @@ export default function LeadForm({ service, initialService = '', source = 'websi
             <select {...bind(f.key)}><option value="">Select one</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>
           </Field>
         ))}
-        <Field id="f-language" label="Preferred Language" half><select {...bind('language')}><option>English</option><option>Hindi</option><option>Punjabi</option></select></Field>
+        <Field id="f-language" label="Preferred Language" half><select {...bind('language')}><option>English</option><option>Hindi</option><option>Punjabi</option><option>Telugu</option><option>Kannada</option></select></Field>
         <Field id="f-contact" label="Contact Me By" half><select {...bind('contact')}><option>Phone</option><option>WhatsApp</option><option>Email</option></select></Field>
         <div className="wide">
           <Field id="f-time" label="Preferred Consultation Time"><select {...bind('time')}><option value="">Any time</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></Field>
